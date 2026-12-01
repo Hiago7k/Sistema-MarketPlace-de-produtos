@@ -9,12 +9,13 @@ public class Starter {
     public void initializer() {
         do {
             exibeMenu();
-            switch (opcao){
+            switch (opcao) {
                 case 1:
                     // cadastrar vendedor
                     break;
                 case 2:
                     // cadastrar cliente
+                    cadastrarCliente();
                     break;
                 case 3:
                     // cadastrar produto
@@ -26,6 +27,10 @@ public class Starter {
                     // listar Pedido
                     break;
                 case 6:
+                    // listar clientes
+                    exibirClientes();
+                    break;
+                case 7:
                     //alterar cliente em atendimento
                     break;
                 case 0:
@@ -35,11 +40,11 @@ public class Starter {
                     System.out.printf("Opção invalida!%n");
                     break;
             }
-        }while (opcao != 0);
+        } while (opcao != 0);
     }
 
 
-    public void exibeMenu(){
+    public void exibeMenu() {
         System.out.printf("%n");
         System.out.printf(":::::::::::::::::::::::::::::::::::%n");
         System.out.printf("------ PineApple MarketPlace ------%n");
@@ -49,10 +54,32 @@ public class Starter {
         System.out.printf("3 - Cadastrar produtos%n");
         System.out.printf("4 - Fazer um pedido%n");
         System.out.printf("5 - Listar meus Pedidos%n");
-        System.out.printf("6 - Alterar cliente atendimento%n");
+        System.out.printf("6 - Listar Clientes%n");
+        System.out.printf("7 - Alterar cliente atendimento%n");
         System.out.printf("0 - Fechar sistema%n");
         System.out.printf("Digite uma opção!%n");
         opcao = teclado.nextInt();
+        teclado.nextLine();
+    }
+
+    public void cadastrarCliente() {
+        System.out.printf("Informe o nome do cliente!%n");
+        String nome = teclado.nextLine();
+
+        System.out.printf("Informe o CPF%n");
+        String CPF = teclado.nextLine();
+
+        System.out.printf("Informe o saldo%n");
+        double saldo = teclado.nextDouble();
+        teclado.nextLine();
+
+        ClienteService.cadastroCliente(nome, CPF, saldo);
+
+    }
+
+    public void exibirClientes() {
+        System.out.printf("Exibindo clientes Cadastrados no sistema%n");
+        ClienteService.listarClientes();
     }
 
 }

@@ -11,7 +11,7 @@ public class Cliente {
         this.nome = nome;
         this.cpf = cpf;
         this.saldo = saldo;
-        this.id = incremento++;
+        this.id = ++incremento;
     }
 
     public int getId() {
@@ -32,7 +32,7 @@ public class Cliente {
 
     @Override
     public String toString() {
-        return String.format("%d -> %s | CPF %s | Saldo R$%.2f",
+        return String.format("ID %d -> %s | CPF %s | Saldo R$%.2f",
                 this.getId(),
                 this.getNome(),
                 this.getCpf(),

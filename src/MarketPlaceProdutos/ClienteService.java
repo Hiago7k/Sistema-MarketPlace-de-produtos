@@ -5,7 +5,7 @@ import java.util.LinkedList;
 public class ClienteService {
     private static LinkedList<Cliente> clientes = new LinkedList<>();
 
-    private static void cadastroCliente(String nome, String CPF, double saldo) {
+    public static void cadastroCliente(String nome, String CPF, double saldo) {
         if (nome == null || nome.isEmpty()) {
             System.out.printf("Nome invalido!%n");
             return;
@@ -19,10 +19,10 @@ public class ClienteService {
             return;
         }
 
-        System.out.printf("----------------------------------------------------------------------%n");
-        System.out.printf("Cadastrando o cliente %s%n", clientes.toString());
-        System.out.printf("----------------------------------------------------------------------%n");
         Cliente cliente = new Cliente(nome, CPF, saldo);
+        System.out.printf("-------------------------------------------------------------------------------%n");
+        System.out.printf("Cadastrando o cliente %s%n", cliente.toString());
+        System.out.printf("-------------------------------------------------------------------------------%n");
         clientes.add(cliente);
     }
 
@@ -33,7 +33,7 @@ public class ClienteService {
         }
 
         for (Cliente c : clientes) {
-            System.out.printf("%s", c.toString());
+            System.out.printf("%s%n", c.toString());
         }
 
     }
