@@ -25,6 +25,9 @@ public class Starter {
                 case 5:
                     // listar Pedido
                     break;
+                case 6:
+                    //alterar cliente em atendimento
+                    break;
                 case 0:
                     System.out.printf("Até logo%n");
                     break;
@@ -46,6 +49,7 @@ public class Starter {
         System.out.printf("3 - Cadastrar produtos%n");
         System.out.printf("4 - Fazer um pedido%n");
         System.out.printf("5 - Listar meus Pedidos%n");
+        System.out.printf("6 - Alterar cliente atendimento%n");
         System.out.printf("0 - Fechar sistema%n");
         System.out.printf("Digite uma opção!%n");
         opcao = teclado.nextInt();
