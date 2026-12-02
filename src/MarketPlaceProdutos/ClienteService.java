@@ -37,7 +37,22 @@ public class ClienteService {
         }
     }
 
-    public static void dadosMockCliente(){
+    public static Cliente buscarClienteId(int id) {
+        if (clientes.isEmpty()) {
+            System.out.printf("Nenhum cliente cadastrado!%n");
+            return null;
+        }
+
+        for (Cliente c : clientes) {
+            if (id == c.getId()) {
+                return c;
+            }
+        }
+
+        return null;
+    }
+
+    public static void dadosMockCliente() {
         clientes.add(new Cliente("Rafael Silva", "382.232.634-23", 2000));
         clientes.add(new Cliente("Bernado Siqueira", "945.294.598-834", 300));
         clientes.add(new Cliente("Rafaela Santos", "654.233.854-123", 5000));

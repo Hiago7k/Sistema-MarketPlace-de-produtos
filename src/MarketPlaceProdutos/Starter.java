@@ -49,6 +49,7 @@ public class Starter {
                     break;
                 case 9:
                     //alterar cliente em atendimento
+                    trocarCliente();
                     break;
                 case 0:
                     System.out.printf("Até logo%n");
@@ -103,6 +104,21 @@ public class Starter {
         ClienteService.listarClientes();
     }
 
+    public void trocarCliente() {
+        System.out.printf("Digite o código do cliente que deseja trocar%n");
+        int codigoCliente = teclado.nextInt();
+
+        if (ClienteService.buscarClienteId(codigoCliente) != null) {
+            clienteAtendimento = ClienteService.buscarClienteId(codigoCliente);
+            System.out.printf("Trocando para o cliente %s%n", clienteAtendimento);
+        }else {
+            System.out.printf("Cliente não cadastrado no sistema%n");
+            return;
+        }
+
+    }
+
+
     public void cadastrarVendedor() {
         System.out.printf("Digite o nome do vendedor%n");
         String nome = teclado.nextLine();
@@ -113,12 +129,12 @@ public class Starter {
         VendedorService.cadastrarVendedor(nome, CNPJ);
     }
 
-    public void listarVendedores(){
+    public void listarVendedores() {
         System.out.printf("Listando vendedores%n");
         VendedorService.listarVendedores();
     }
 
-    public void cadastrarProduto(){
+    public void cadastrarProduto() {
         System.out.printf("Digite o nome do produto!%n");
         String nomeProduto = teclado.nextLine();
 
@@ -136,7 +152,7 @@ public class Starter {
         ProdutoService.cadastrarProduto(nomeProduto, descProduto, precoProduto, estoqueProduto, vendedorResponsavel);
     }
 
-    public void listarProduto(){
+    public void listarProduto() {
         System.out.printf("----- Listando Produtos -----%n");
         ProdutoService.listarProdutos();
     }
