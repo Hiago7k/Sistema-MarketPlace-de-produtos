@@ -6,12 +6,15 @@ public class Starter {
     private final Scanner teclado = new Scanner(System.in);
     private int opcao = -1;
 
+    private Cliente clienteAtendimento = new Cliente("Visitante", "000.000.000-00", 0.00);
+
     public void initializer() {
         do {
             exibeMenu();
             switch (opcao) {
                 case 1:
                     // cadastrar vendedor
+                    cadastrarVendedor();
                     break;
                 case 2:
                     // cadastrar cliente
@@ -31,6 +34,10 @@ public class Starter {
                     exibirClientes();
                     break;
                 case 7:
+                    // listar vendedores
+                    listarVendedores();
+                    break;
+                case 8:
                     //alterar cliente em atendimento
                     break;
                 case 0:
@@ -45,7 +52,9 @@ public class Starter {
 
 
     public void exibeMenu() {
+        System.out.printf("----------------------------------------------------------------------%n");
         System.out.printf("%n");
+        System.out.printf("Em atendimento com -> %s%n", clienteAtendimento.toString());
         System.out.printf(":::::::::::::::::::::::::::::::::::%n");
         System.out.printf("------ PineApple MarketPlace ------%n");
         System.out.printf(":::::::::::::::::::::::::::::::::::%n");
@@ -55,7 +64,8 @@ public class Starter {
         System.out.printf("4 - Fazer um pedido%n");
         System.out.printf("5 - Listar meus Pedidos%n");
         System.out.printf("6 - Listar Clientes%n");
-        System.out.printf("7 - Alterar cliente atendimento%n");
+        System.out.printf("7 - Listar Vendedores%n");
+        System.out.printf("8 - Alterar cliente atendimento%n");
         System.out.printf("0 - Fechar sistema%n");
         System.out.printf("Digite uma opção!%n");
         opcao = teclado.nextInt();
@@ -80,6 +90,21 @@ public class Starter {
     public void exibirClientes() {
         System.out.printf("Exibindo clientes Cadastrados no sistema%n");
         ClienteService.listarClientes();
+    }
+
+    public void cadastrarVendedor() {
+        System.out.printf("Digite o nome do vendedor%n");
+        String nome = teclado.nextLine();
+
+        System.out.printf("Digite o CNPJ%n");
+        String CNPJ = teclado.nextLine();
+
+        VendedorService.cadastrarVendedor(nome, CNPJ);
+    }
+
+    public void listarVendedores(){
+        System.out.printf("Listando vendedores%n");
+        VendedorService.listarVendedores();
     }
 
 }
