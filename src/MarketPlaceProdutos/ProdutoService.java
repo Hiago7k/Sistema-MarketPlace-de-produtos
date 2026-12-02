@@ -28,12 +28,13 @@ public class ProdutoService {
         Vendedor vendedorResp = VendedorService.buscarVendedorId(vendedorResponsavel);
 
         if (vendedorResp == null){
-            System.out.printf("Vendedor inválido!%n");
+            System.out.printf("Vendedor não cadastrado!%n");
             return;
         }
 
         Produto produto = new Produto(nome, descricao, preco, estoque, vendedorResp);
         System.out.printf("Registrando o produto para o vendedor%s%n", vendedorResp);
+        produtos.add(produto);
     }
 
     public static void listarProdutos(){

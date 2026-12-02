@@ -34,7 +34,7 @@ public class Vendedor {
 
     @Override
     public String toString() {
-        return String.format("ID %d -> %s | CNPJ %s",
+        return String.format("ID %d -> %s | CNPJ %s%n",
                 this.getId(),
                 this.getNome(),
                 this.getCNPJ()

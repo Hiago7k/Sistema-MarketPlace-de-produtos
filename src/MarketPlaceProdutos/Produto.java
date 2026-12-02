@@ -49,6 +49,7 @@ public class Produto {
                 this.getNome(),
                 this.getDescricao(),
                 this.getPreco(),
+                this.getEstoque(),
                 this.vendedorResponsavel.getNome()
         );
     }

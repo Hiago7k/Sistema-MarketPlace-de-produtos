@@ -10,6 +10,7 @@ public class Starter {
 
     public void initializer() {
         ClienteService.dadosMockCliente();
+        VendedorService.dadosMockVendedor();
 
 
         do {
@@ -131,16 +132,12 @@ public class Starter {
 
         System.out.printf("Digite o ID do vendedor responsável%n");
         int vendedorResponsavel = teclado.nextInt();
-        teclado.nextLine();
-
         ProdutoService.cadastrarProduto(nomeProduto, descProduto, precoProduto, estoqueProduto, vendedorResponsavel);
-
     }
 
     public void listarProduto(){
         System.out.printf("----- Listando Produdos -----%n");
         ProdutoService.listarProdutos();
-        System.out.printf("-----------------------------%n");
     }
 
 }
