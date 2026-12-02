@@ -25,11 +25,10 @@ public class Starter {
                     break;
                 case 3:
                     // cadastrar produto
+                    cadastrarProduto();
                     break;
                 case 4:
                     //fazer um pedido
-
-
                     break;
                 case 5:
                     // listar Pedido
@@ -43,6 +42,10 @@ public class Starter {
                     listarVendedores();
                     break;
                 case 8:
+                    // listar produtos
+                    listarProduto();
+                    break;
+                case 9:
                     //alterar cliente em atendimento
                     break;
                 case 0:
@@ -70,7 +73,8 @@ public class Starter {
         System.out.printf("5 - Listar meus Pedidos%n");
         System.out.printf("6 - Listar Clientes%n");
         System.out.printf("7 - Listar Vendedores%n");
-        System.out.printf("8 - Alterar cliente atendimento%n");
+        System.out.printf("8 - Listar Produtos%n");
+        System.out.printf("9 - Alterar cliente atendimento%n");
         System.out.printf("0 - Fechar sistema%n");
         System.out.printf("Digite uma opção!%n");
         opcao = teclado.nextInt();
@@ -110,6 +114,33 @@ public class Starter {
     public void listarVendedores(){
         System.out.printf("Listando vendedores%n");
         VendedorService.listarVendedores();
+    }
+
+    public void cadastrarProduto(){
+        System.out.printf("Digite o nome do produto!%n");
+        String nomeProduto = teclado.nextLine();
+
+        System.out.printf("Digite a descrição do produto!%n");
+        String descProduto = teclado.nextLine();
+
+        System.out.printf("Digite o preço do produto R$%n");
+        double precoProduto = teclado.nextDouble();
+
+        System.out.printf("Digite o estoque do produto!%n");
+        int estoqueProduto = teclado.nextInt();
+
+        System.out.printf("Digite o ID do vendedor responsável%n");
+        int vendedorResponsavel = teclado.nextInt();
+        teclado.nextLine();
+
+        ProdutoService.cadastrarProduto(nomeProduto, descProduto, precoProduto, estoqueProduto, vendedorResponsavel);
+
+    }
+
+    public void listarProduto(){
+        System.out.printf("----- Listando Produdos -----%n");
+        ProdutoService.listarProdutos();
+        System.out.printf("-----------------------------%n");
     }
 
 }

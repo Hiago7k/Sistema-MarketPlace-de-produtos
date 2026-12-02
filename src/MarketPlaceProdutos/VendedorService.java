@@ -35,6 +35,22 @@ public class VendedorService {
         }
     }
 
+    public static Vendedor buscarVendedorId(int id){
+        if (vendedores.isEmpty()){
+            System.out.printf("Nenhum vendedor registrado%n");
+            return null;
+        }
+
+        for (Vendedor v : vendedores){
+            if (id == v.getId()){
+                System.out.printf("Vendedor encontrado%n");
+                return v;
+            }
+        }
+
+        return null;
+    }
+
     public static void dadosMockVendedor(){
         vendedores.add(new Vendedor("Amazon", "83.213.235.122-77"));
         vendedores.add(new Vendedor("Josiel Ferreira", "23.132.232.742-23"));
