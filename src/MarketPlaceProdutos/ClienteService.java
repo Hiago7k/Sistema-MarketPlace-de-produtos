@@ -35,6 +35,12 @@ public class ClienteService {
         for (Cliente c : clientes) {
             System.out.printf("%s%n", c.toString());
         }
+    }
 
+    public static void dadosMockCliente(){
+        clientes.add(new Cliente("Rafael Silva", "382.232.634-23", 2000));
+        clientes.add(new Cliente("Bernado Siqueira", "945.294.598-834", 300));
+        clientes.add(new Cliente("Rafaela Santos", "654.233.854-123", 5000));
+        clientes.add(new Cliente("Bruno Amaral", "742.633.731-484", 0));
     }
 }

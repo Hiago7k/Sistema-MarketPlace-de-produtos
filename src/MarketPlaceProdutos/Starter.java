@@ -9,6 +9,9 @@ public class Starter {
     private Cliente clienteAtendimento = new Cliente("Visitante", "000.000.000-00", 0.00);
 
     public void initializer() {
+        ClienteService.dadosMockCliente();
+
+
         do {
             exibeMenu();
             switch (opcao) {
@@ -25,6 +28,8 @@ public class Starter {
                     break;
                 case 4:
                     //fazer um pedido
+
+
                     break;
                 case 5:
                     // listar Pedido

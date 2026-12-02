@@ -33,7 +33,13 @@ public class VendedorService {
         for (Vendedor v : vendedores) {
             System.out.printf("%s ", v.toString());
         }
+    }
 
+    public static void dadosMockVendedor(){
+        vendedores.add(new Vendedor("Amazon", "83.213.235.122-77"));
+        vendedores.add(new Vendedor("Josiel Ferreira", "23.132.232.742-23"));
+        vendedores.add(new Vendedor("Fagar Shop", "11.232.534.133-75"));
+        vendedores.add(new Vendedor("Josi Butique", "674.985.434.136-645"));
     }
 
 }
