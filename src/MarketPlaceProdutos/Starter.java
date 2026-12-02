@@ -11,6 +11,7 @@ public class Starter {
     public void initializer() {
         ClienteService.dadosMockCliente();
         VendedorService.dadosMockVendedor();
+        ProdutoService.dadosProdutosMock();
 
 
         do {
@@ -136,7 +137,7 @@ public class Starter {
     }
 
     public void listarProduto(){
-        System.out.printf("----- Listando Produdos -----%n");
+        System.out.printf("----- Listando Produtos -----%n");
         ProdutoService.listarProdutos();
     }
 

@@ -49,4 +49,13 @@ public class ProdutoService {
 
     }
 
+    public static void dadosProdutosMock(){
+        cadastrarProduto("Mouse Gamer", "Mouse gamer Rappo V7", 187.00, 7, 1001);
+        cadastrarProduto("Iphone X", "Iphone X lacrado", 1000, 2, 1002);
+        cadastrarProduto("Guarda roupa", "Guarda roupa casal", 2300.00, 1, 1001);
+        cadastrarProduto("Ps5", "ps5 2 controles", 4500, 11, 1003);
+        cadastrarProduto("Esmalte", "Esmalte roxo", 5.59, 25, 1000);
+        cadastrarProduto("Toalha de banho", "Toalha banho Dohler", 50.99, 9, 1002);
+    }
+
 }
