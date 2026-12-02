@@ -6,6 +6,10 @@ public class Starter {
     private final Scanner teclado = new Scanner(System.in);
     private int opcao = -1;
 
+    // private Cliente cliente = new Cliente("Visitante", "000.000.000-00", 0.00);
+    // private Cliente clienteAtendimento = cliente;
+
+
     private Cliente clienteAtendimento = new Cliente("Visitante", "000.000.000-00", 0.00);
 
     public void initializer() {
@@ -18,19 +22,16 @@ public class Starter {
             exibeMenu();
             switch (opcao) {
                 case 1:
-                    // cadastrar vendedor
-                    cadastrarVendedor();
+                    cadastrarVendedor();  // cadastrar vendedor
                     break;
                 case 2:
-                    // cadastrar cliente
-                    cadastrarCliente();
+                    cadastrarCliente(); // cadastrar cliente
                     break;
                 case 3:
-                    // cadastrar produto
-                    cadastrarProduto();
+                    cadastrarProduto();  // cadastrar produto
                     break;
                 case 4:
-                    //fazer um pedido
+                    //fazer um pedido / editar pedido
                     break;
                 case 5:
                     // listar Pedido
@@ -50,6 +51,9 @@ public class Starter {
                 case 9:
                     //alterar cliente em atendimento
                     trocarCliente();
+                    break;
+                case 10:
+                    // Historico de compras
                     break;
                 case 0:
                     System.out.printf("Até logo%n");
@@ -117,7 +121,6 @@ public class Starter {
         }
 
     }
-
 
     public void cadastrarVendedor() {
         System.out.printf("Digite o nome do vendedor%n");
