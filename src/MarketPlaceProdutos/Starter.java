@@ -12,6 +12,8 @@ public class Starter {
 
     private Cliente clienteAtendimento = new Cliente("Visitante", "000.000.000-00", 0.00);
 
+    private Produto produtoEscolhido;
+
     public void initializer() {
         ClienteService.dadosMockCliente();
         VendedorService.dadosMockVendedor();
@@ -35,7 +37,12 @@ public class Starter {
                     System.out.printf("Digite o código do produto que deseja%n");
                     int codigoProduto = teclado.nextInt();
 
+                    produtoEscolhido =  ProdutoService.buscarProdutoID(codigoProduto);
 
+                    if (produtoEscolhido == null){
+                        System.out.printf("Escolha um produto válido!%n");
+                        continue; // return dps
+                    }
 
 
 

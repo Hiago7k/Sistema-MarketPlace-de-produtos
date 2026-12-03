@@ -62,7 +62,6 @@ public class ProdutoService {
             }
         }
 
-        System.out.printf("Produto invalido!%n");
         return null;
     }
 
