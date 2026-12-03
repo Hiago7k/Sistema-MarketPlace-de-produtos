@@ -57,7 +57,6 @@ public class ProdutoService {
         }
         for (Produto p : produtos) {
             if (codigo == p.getId()) {
-                System.out.printf("Enviando produto para a main%n");
                 return p;
             }
         }

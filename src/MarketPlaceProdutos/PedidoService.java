@@ -7,9 +7,8 @@ public class PedidoService {
 
 
     public static void salvarPedido(Produto produto, Cliente cliente){
-        // aqui deveria criar um ItemPedido?
 
-        ItemPedido itemPedido = new ItemPedido(produto.getPreco());
+        ItemPedido itemPedido = new ItemPedido(produto.getPreco(), produto.getDescricao());
         Pedido pedido = new Pedido(itemPedido, cliente);
 
         System.out.printf("salvando o Pedido do %s%n", pedido.getCliente().getNome());
@@ -17,17 +16,22 @@ public class PedidoService {
     }
 
     public static void listarPedidoDoCliente(Cliente cliente){
+        int contador = 0;
         if (pedidos.isEmpty()){
-            System.out.printf("Sem pedidos%n");
+            System.out.printf("Você não possui nenhum pedidos%n");
             return;
         }
 
         for (Pedido p : pedidos){
             if (cliente.equals(p.getCliente())){
-                System.out.printf("Achei sues pedidos%n");
                 System.out.printf("%s", p);
-
+            }else {
+                contador++;
             }
+        }
+
+        if (contador == pedidos.size()){
+            System.out.printf("Você não possui nenhum pedido%n");
         }
 
     }

@@ -39,8 +39,8 @@ public class Pedido {
 
     @Override
     public String toString() {
-        return String.format("Exibindo Pedidos de: %s | produtos %s",
+        return String.format("Exibindo Pedidos de: %s | produtos %s%n",
                 this.getCliente().getNome(),
-                this.getItemPedido());
+                this.getItemPedido().toString());
     }
 }

@@ -12,7 +12,7 @@ public class Starter {
 
     private Cliente clienteAtendimento = new Cliente("Visitante", "000.000.000-00", 0.00);
 
-    private Produto produtoEscolhido;
+    private Produto produtoEscolhido = new Produto(null, null, 0, 0, null);
 
     public void initializer() {
         ClienteService.dadosMockCliente();
@@ -40,15 +40,22 @@ public class Starter {
                     produtoEscolhido =  ProdutoService.buscarProdutoID(codigoProduto);
 
                     if (produtoEscolhido == null){
-                        System.out.printf("Escolha um produto válido!%n");
+                        System.out.printf("Código de produto não encontrado!%n");
                         continue; // return dps
                     }
 
 
+                    PedidoService.salvarPedido(produtoEscolhido, clienteAtendimento);
 
                     break;
                 case 5:
                     // listar Pedido
+
+                    System.out.printf("::::::::::::::::::::::::::::::::::::::::::::::::::::::::::%n");
+                    System.out.printf("--------------- Exibindo seus Pedidos ---------------%n");
+                    PedidoService.listarPedidoDoCliente(clienteAtendimento);
+                    System.out.printf("::::::::::::::::::::::::::::::::::::::::::::::::::::::::::%n");
+
                     break;
                 case 6:
                     // listar clientes
@@ -65,9 +72,6 @@ public class Starter {
                 case 9:
                     //alterar cliente em atendimento
                     trocarCliente();
-                    break;
-                case 10:
-                    // Historico de compras
                     break;
                 case 0:
                     System.out.printf("Até logo%n");
@@ -87,9 +91,9 @@ public class Starter {
         System.out.printf(":::::::::::::::::::::::::::::::::::%n");
         System.out.printf("------ PineApple MarketPlace ------%n");
         System.out.printf(":::::::::::::::::::::::::::::::::::%n");
-        System.out.printf("1 - Cadastrar vendedores%n");
-        System.out.printf("2 - Cadastrar clientes%n");
-        System.out.printf("3 - Cadastrar produtos%n");
+       // System.out.printf("1 - Cadastrar vendedores%n");
+       // System.out.printf("2 - Cadastrar clientes%n");
+      //  System.out.printf("3 - Cadastrar produtos%n");
         System.out.printf("4 - Fazer um pedido%n");
         System.out.printf("5 - Listar meus Pedidos%n");
         System.out.printf("6 - Listar Clientes%n");
