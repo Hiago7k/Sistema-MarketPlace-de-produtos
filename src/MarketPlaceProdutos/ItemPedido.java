@@ -1,10 +1,14 @@
 package MarketPlaceProdutos;
 
+import java.time.OffsetDateTime;
 import java.util.LinkedList;
 
 public class ItemPedido {
-    private double valorProduto;
-    private static LinkedList<Produto> produtosDoPedido = new LinkedList<>();
+    private double valorNaHora;
+    private String descricao;
+    private int codigo;
+    private OffsetDateTime hora;
+
 
 
 }
