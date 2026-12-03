@@ -32,6 +32,13 @@ public class Starter {
                     break;
                 case 4:
                     //fazer um pedido / editar pedido
+                    System.out.printf("Digite o código do produto que deseja%n");
+                    int codigoProduto = teclado.nextInt();
+
+
+
+
+
                     break;
                 case 5:
                     // listar Pedido

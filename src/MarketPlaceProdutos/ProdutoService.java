@@ -27,7 +27,7 @@ public class ProdutoService {
 
         Vendedor vendedorResp = VendedorService.buscarVendedorId(vendedorResponsavel);
 
-        if (vendedorResp == null){
+        if (vendedorResp == null) {
             System.out.printf("Vendedor não cadastrado!%n");
             return;
         }
@@ -37,19 +37,36 @@ public class ProdutoService {
         produtos.add(produto);
     }
 
-    public static void listarProdutos(){
-        if (produtos.isEmpty()){
+    public static void listarProdutos() {
+        if (produtos.isEmpty()) {
             System.out.printf("Nenhum produto cadastrado%n");
             return;
         }
 
-        for (Produto p : produtos){
+        for (Produto p : produtos) {
             System.out.printf("%s", p);
         }
 
     }
 
-    public static void dadosProdutosMock(){
+
+    public static Produto buscarProdutoID(int codigo) {
+        if (produtos.isEmpty()) {
+            System.out.printf("Nenhum produto!%n");
+            return null;
+        }
+        for (Produto p : produtos) {
+            if (codigo == p.getId()) {
+                System.out.printf("Enviando produto para a main%n");
+                return p;
+            }
+        }
+
+        System.out.printf("Produto invalido!%n");
+        return null;
+    }
+
+    public static void dadosProdutosMock() {
         cadastrarProduto("Mouse Gamer", "Mouse gamer Rappo V7", 187.00, 7, 1001);
         cadastrarProduto("Iphone X", "Iphone X lacrado", 1000, 2, 1002);
         cadastrarProduto("Guarda roupa", "Guarda roupa casal", 2300.00, 1, 1001);
